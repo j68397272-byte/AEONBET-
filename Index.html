@@ -96,7 +96,13 @@ function drawHist(){let h=document.getElementById('hist');h.innerHTML='';history
 function showPage(id){['home','foot','casino','aviator','lead','deposit','slots','roulette'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
 function setBet(v){document.getElementById('bet').value=v}
 function update(){document.getElementById('bal').innerText=bal;document.getElementById('myScore').innerText=bal.toLocaleString();save()}
-function doDeposit(){let a=parseInt(document.getElementById('amount').value);if(!a||a<=0){alert("Enter amount");return}bal+=a;update();document.getElementById('depMsg').innerText="✅ DEMO SUCCESS! "+a+" fake coins added. No real money taken."}
+async function doDeposit(){
+let a=parseInt(document.getElementById('depAmt').value||'0');
+let phone=prompt('Enter M-Pesa number e.g 2547XXXXXXXX');
+if(!a||!phone) return alert('Enter amount and phone');
+let r=await fetch('https://my-backend.onrender.com/stk-push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,amount:a})});
+alert('Check your phone for M-Pesa STK Push');
+}
 function startGame(){if(playing)return;bet=parseInt(document.getElementById('bet').value);if(bet>bal||bet<=0){alert("Not enough coins! Deposit fake coins!");return}bal-=bet;update();mult=1;playing=true;crashedAt=1+Math.random()*15;document.getElementById('betBtn').disabled=true;document.getElementById('cash').disabled=false;document.getElementById('status').innerText="Flying... Cash out!";let pl=document.getElementById('plane');timer=setInterval(()=>{mult+=0.08;document.getElementById('mult').innerText=mult.toFixed(2)+"x";pl.style.transform=`translate(${mult*3}px, -${mult*1.5}px)`;if(mult>=crashedAt)crash()},100)}
 function cashOut(){if(!playing)return;clearInterval(timer);let win=Math.floor(bet*mult);bal+=win;playing=false;document.getElementById('status').innerText="Cashed out at "+mult.toFixed(2)+"x! Won "+win;document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;update()}
 function crash(){clearInterval(timer);playing=false;document.getElementById('mult').innerText="CRASHED at "+crashedAt.toFixed(2)+"x 💥";document.getElementById('status').innerText="Crashed! Lost "+bet;history.push(crashedAt);drawHist();document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;document.getElementById('plane').style.transform="translate(0,0)";update()}
