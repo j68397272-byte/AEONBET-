@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AEONBET - DEMO FOR FUN</title>
+<title>AEONBET - </title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
 body{background:#0f0f0f;color:white}
@@ -47,7 +47,7 @@ button{padding:14px;font-size:16px;font-weight:bold;border:none;border-radius:10
 <!-- LOGIN SCREEN -->
 <div id="loginScreen">
 <div class="top"><b>AEON<span>BET</span></b><span style="font-size:13px">DEMO</span></div>
-<div class="demo">⚠️ DEMO FOR FUN - NO REAL MONEY</div>
+
 <div class="loginBox"><h1>✈️ AEONBET</h1><p>Welcome! Login to play Aviator, Slots & Roulette</p>
 <p style="text-align:left;color:white">Your Name</p><input id="loginName" placeholder="e.g. Justine">
 <p style="text-align:left;color:white">Phone Number</p><input id="loginPhone" placeholder="e.g. 0712345678">
@@ -85,7 +85,7 @@ button{padding:14px;font-size:16px;font-weight:bold;border:none;border-radius:10
 </div>
 
 <script>
-let bal=10000,bet=0,mult=1,playing=false,crashedAt=0,timer,history=[2.14,1.35,8.92,1.02,3.45,12.50];
+let bal=0,bet=0,mult=1,playing=false,crashedAt=0,timer,history=[2.14,1.35,8.92,1.02,3.45,12.50];
 let userName=localStorage.getItem('aeon_user')||'';
 if(userName){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('userName').innerText=userName;document.getElementById('welcomeName').innerText=userName;bal=parseInt(localStorage.getItem('aeon_bal')||'10000');update()}
 function save(){localStorage.setItem('aeon_user',userName);localStorage.setItem('aeon_bal',bal)}
