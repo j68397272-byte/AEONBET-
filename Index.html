@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEONBET - DEMO FOR FUN</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#0f0f0f;color:white}
+.top{background:#009a44;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top b{font-size:20px} .top b span{color:#ffd100}
+.bal{background:#007a36;padding:8px 10px;border-radius:20px;font-size:13px;cursor:pointer}
+.bal b{color:#ffd100}
+.demo{background:#ffd100;color:black;text-align:center;padding:6px;font-size:12px;font-weight:bold}
+.nav{display:flex;background:#1a1a1a;overflow-x:auto}
+.nav div{padding:14px 14px;white-space:nowrap;font-weight:bold;cursor:pointer}
+.nav .on{color:#ffd100;border-bottom:3px solid #ffd100}
+.banner{background:linear-gradient(90deg,#ff3b3b,#ff7a00);margin:10px;border-radius:12px;padding:18px}
+.banner button{background:#ffd100;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;margin-top:8px}
+.sec{padding:10px} .sec h3{margin:10px 0;color:#ffd100}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#1a1a1a;border-radius:12px;padding:15px;text-align:center;cursor:pointer}
+.card .ico{font-size:40px} .card b{display:block;margin:6px 0}
+.card.hot{border:2px solid #ff3b3b}
+.match{background:#1a1a1a;border-radius:10px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.match button{background:#009a44;color:white;border:none;padding:8px 12px;border-radius:8px;font-weight:bold}
+.hist{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#1a1a1a}
+.hist span{padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+.low{background:#1e3a2a;color:#7dff9a} .high{background:#5b2a2a;color:#ff8a8a} .mega{background:#ff3b3b;color:white}
+.game{background:#1a1a1a;margin:10px;border-radius:12px;padding:15px;text-align:center}
+#plane{font-size:65px} #mult{font-size:55px;color:#ff3b3b;font-weight:bold}
+.controls{background:#1a1a1a;margin:10px;border-radius:12px;padding:15px}
+.row{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.chip{background:#2a2a2a;padding:8px 14px;border-radius:20px;font-size:14px}
+input{padding:13px;width:100%;text-align:center;border-radius:8px;border:none;font-size:16px;background:#2a2a2a;color:white;margin:5px 0}
+button{padding:14px;font-size:16px;font-weight:bold;border:none;border-radius:10px;width:100%}
+#betBtn{background:#ffd100;color:black} #cash{background:#009a44;color:white}
+.back{background:#333;color:white;padding:10px 15px;border-radius:8px;width:auto;margin:10px}
+.lead{background:#1a1a1a;border-radius:10px;padding:12px;margin:8px 0}
+.lead div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2a2a2a}
+.loginBox{background:#1a1a1a;margin:20px;border-radius:15px;padding:20px;text-align:center}
+.loginBox h1{color:#ffd100;font-size:28px} .loginBox p{color:#aaa;font-size:13px;margin:8px 0}
+.slotbox{font-size:60px;text-align:center;padding:20px;background:#1a1a1a;margin:10px;border-radius:12px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+<div class="top"><b>AEON<span>BET</span></b><span style="font-size:13px">DEMO</span></div>
+<div class="demo">⚠️ DEMO FOR FUN - NO REAL MONEY</div>
+<div class="loginBox"><h1>✈️ AEONBET</h1><p>Welcome! Login to play Aviator, Slots & Roulette</p>
+<p style="text-align:left;color:white">Your Name</p><input id="loginName" placeholder="e.g. Justine">
+<p style="text-align:left;color:white">Phone Number</p><input id="loginPhone" placeholder="e.g. 0712345678">
+<p style="text-align:left;color:white">Create a Password (any 4 numbers)</p><input id="loginPass" type="password" placeholder="e.g. 1234">
+<button style="background:#ffd100;color:black;margin-top:10px" onclick="doLogin()">LOGIN / REGISTER →</button>
+<button style="background:#009a44;color:white;margin-top:8px" onclick="doGuest()">Continue as Guest</button>
+<p style="font-size:11px">By logging in you agree this is DEMO only. No real money. You must be 18+ to bet real money on real sites.</p>
+</div>
+</div>
+
+<!-- MAIN APP - hidden until login -->
+<div id="mainApp" style="display:none">
+<div class="top"><b>AEON<span>BET</span></b><div class="bal" onclick="showPage('deposit')">👤 <span id="userName">Guest</span> • 💰 <b id="bal">10000</b></div></div>
+<div class="demo">⚠️ DEMO FOR FUN - NO REAL MONEY</div>
+
+<div id="home">
+<div class="nav"><div class="on">🏠 Home</div><div onclick="showPage('foot')">⚽ Football</div><div onclick="showPage('casino')">🎰 Casino</div><div onclick="showPage('aviator')">✈️ Aviator</div><div onclick="showPage('lead')">🏆 Leaderboard</div><div onclick="doLogout()">🚪 Logout</div></div>
+<div class="banner"><h2>Welcome, <span id="welcomeName">Player</span>! ✈️</h2><p>AVIATOR - WIN UP TO 100x!</p><button onclick="showPage('aviator')">PLAY AVIATOR NOW →</button></div>
+<div class="sec"><h3>🔥 Popular Games</h3><div class="grid">
+<div class="card hot" onclick="showPage('aviator')"><div class="ico">✈️</div><b>AVIATOR</b><span>Up to 100x</span></div>
+<div class="card" onclick="showPage('slots')"><div class="ico">🎰</div><b>SLOTS</b><span>Spin & Win</span></div>
+<div class="card" onclick="showPage('roulette')"><div class="ico">🎲</div><b>ROULETTE</b><span>Red / Black</span></div>
+<div class="card" onclick="showPage('lead')"><div class="ico">🏆</div><b>LEADERBOARD</b><span>Top Players</span></div>
+</div></div>
+<div class="sec"><h3>⚽ Today's Football</h3><div class="match"><span>Man City vs Arsenal<br><small>Today 19:00</small></span><button onclick="alert('Demo only!')">BET</button></div><div class="match"><span>Gor Mahia vs AFC Leopards<br><small>Today 16:00</small></span><button onclick="alert('Demo only!')">BET</button></div></div>
+</div>
+
+<div id="foot" style="display:none"><div class="nav"><div onclick="showPage('home')">🏠 Home</div><div class="on">⚽ Football</div><div onclick="showPage('casino')">🎰 Casino</div><div onclick="showPage('aviator')">✈️ Aviator</div></div><div class="sec"><h3>⚽ Football - Demo</h3><div class="match"><span>Man City vs Arsenal<br><small>1:1.85 X:3.40 2:4.20</small></span><button onclick="alert('Demo only!')">BET</button></div><button class="back" onclick="showPage('home')">← Back</button></div></div>
+<div id="casino" style="display:none"><div class="nav"><div onclick="showPage('home')">🏠 Home</div><div onclick="showPage('foot')">⚽ Football</div><div class="on">🎰 Casino</div><div onclick="showPage('aviator')">✈️ Aviator</div></div><div class="sec"><h3>🎰 Casino</h3><div class="grid"><div class="card" onclick="showPage('aviator')"><div class="ico">✈️</div><b>AVIATOR</b></div><div class="card" onclick="showPage('slots')"><div class="ico">🎰</div><b>SLOTS</b></div><div class="card" onclick="showPage('roulette')"><div class="ico">🎲</div><b>ROULETTE</b></div></div><button class="back" onclick="showPage('home')">← Back</button></div></div>
+<div id="aviator" style="display:none"><div class="nav"><div onclick="showPage('home')">🏠 Home</div><div onclick="showPage('foot')">⚽ Football</div><div onclick="showPage('casino')">🎰 Casino</div><div class="on">✈️ Aviator</div></div><div class="hist" id="hist"></div><div class="game"><div id="plane">✈️</div><div id="mult">1.00x</div><p id="status">Place your bet to start!</p></div><div class="controls"><p style="text-align:center">Bet Amount</p><div class="row"><span class="chip" onclick="setBet(50)">50</span><span class="chip" onclick="setBet(100)">100</span><span class="chip" onclick="setBet(500)">500</span><span class="chip" onclick="setBet(1000)">1000</span></div><input id="bet" type="number" value="100"><div class="row"><button id="betBtn" onclick="startGame()">BET & FLY ✈️</button></div><div class="row"><button id="cash" onclick="cashOut()" disabled>CASH OUT</button></div></div><button class="back" onclick="showPage('home')">← Back Home</button></div>
+<div id="lead" style="display:none"><div class="nav"><div onclick="showPage('home')">🏠 Home</div><div class="on">🏆 Leaderboard</div></div><div class="sec"><h3>🏆 Top Players</h3><div class="lead"><div><span>🥇 Kevin K.</span><b>48,200</b></div><div><span>🥈 Mary W.</span><b>32,500</b></div><div><span>🥉 <span class="myName">YOU</span></span><b id="myScore">10,000</b></div><div><span>4. Brian O.</span><b>8,900</b></div></div><button class="back" onclick="showPage('home')">← Back</button></div></div>
+<div id="deposit" style="display:none"><div class="sec"><h3>💚 M-PESA DEPOSIT - DEMO ONLY</h3><p style="font-size:13px;color:#aaa">Pretend only. No real money taken.</p><input id="phone" placeholder="Phone e.g. 0712345678"><input id="amount" type="number" placeholder="Amount e.g. 100"><button style="background:#009a44;color:white" onclick="doDeposit()">DEPOSIT FAKE COINS</button><p id="depMsg" style="margin-top:10px;text-align:center"></p><button class="back" onclick="showPage('home')">← Back</button></div></div>
+<div id="slots" style="display:none"><div class="sec"><h3>🎰 SLOTS</h3><div class="slotbox" id="slotBox">🍒 🍋 ⭐</div><input id="slotBet" type="number" value="100"><button style="background:#ffd100;color:black" onclick="spinSlots()">SPIN 🎰</button><p id="slotMsg" style="text-align:center;margin-top:10px"></p><button class="back" onclick="showPage('home')">← Back</button></div></div>
+<div id="roulette" style="display:none"><div class="sec"><h3>🎲 ROULETTE</h3><div style="font-size:60px;text-align:center" id="roulBox">🎲 ?</div><div class="row"><button style="background:#ff3b3b;color:white" onclick="playRoul('red')">🔴 RED</button><button style="background:#222;color:white;border:1px solid white" onclick="playRoul('black')">⚫ BLACK</button></div><p id="roulMsg" style="text-align:center"></p><button class="back" onclick="showPage('home')">← Back</button></div></div>
+</div>
+
+<script>
+let bal=10000,bet=0,mult=1,playing=false,crashedAt=0,timer,history=[2.14,1.35,8.92,1.02,3.45,12.50];
+let userName=localStorage.getItem('aeon_user')||'';
+if(userName){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('userName').innerText=userName;document.getElementById('welcomeName').innerText=userName;bal=parseInt(localStorage.getItem('aeon_bal')||'10000');update()}
+function save(){localStorage.setItem('aeon_user',userName);localStorage.setItem('aeon_bal',bal)}
+function doLogin(){let n=document.getElementById('loginName').value.trim();let p=document.getElementById('loginPhone').value.trim();let pw=document.getElementById('loginPass').value.trim();if(!n||!p||!pw){alert("Fill Name, Phone and Password!");return}userName=n;document.getElementById('userName').innerText=n;document.getElementById('welcomeName').innerText=n;document.querySelectorAll('.myName').forEach(e=>e.innerText=n);document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';save();update()}
+function doGuest(){userName='Guest';document.getElementById('userName').innerText='Guest';document.getElementById('welcomeName').innerText='Guest';document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block'}
+function doLogout(){localStorage.removeItem('aeon_user');document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='block'}
+function drawHist(){let h=document.getElementById('hist');h.innerHTML='';history.slice(-10).forEach(v=>{let c=v<2?'low':v<10?'high':'mega';h.innerHTML+=`<span class="${c}">${v.toFixed(2)}x</span>`})} drawHist();
+function showPage(id){['home','foot','casino','aviator','lead','deposit','slots','roulette'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
+function setBet(v){document.getElementById('bet').value=v}
+function update(){document.getElementById('bal').innerText=bal;document.getElementById('myScore').innerText=bal.toLocaleString();save()}
+function doDeposit(){let a=parseInt(document.getElementById('amount').value);if(!a||a<=0){alert("Enter amount");return}bal+=a;update();document.getElementById('depMsg').innerText="✅ DEMO SUCCESS! "+a+" fake coins added. No real money taken."}
+function startGame(){if(playing)return;bet=parseInt(document.getElementById('bet').value);if(bet>bal||bet<=0){alert("Not enough coins! Deposit fake coins!");return}bal-=bet;update();mult=1;playing=true;crashedAt=1+Math.random()*15;document.getElementById('betBtn').disabled=true;document.getElementById('cash').disabled=false;document.getElementById('status').innerText="Flying... Cash out!";let pl=document.getElementById('plane');timer=setInterval(()=>{mult+=0.08;document.getElementById('mult').innerText=mult.toFixed(2)+"x";pl.style.transform=`translate(${mult*3}px, -${mult*1.5}px)`;if(mult>=crashedAt)crash()},100)}
+function cashOut(){if(!playing)return;clearInterval(timer);let win=Math.floor(bet*mult);bal+=win;playing=false;document.getElementById('status').innerText="Cashed out at "+mult.toFixed(2)+"x! Won "+win;document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;update()}
+function crash(){clearInterval(timer);playing=false;document.getElementById('mult').innerText="CRASHED at "+crashedAt.toFixed(2)+"x 💥";document.getElementById('status').innerText="Crashed! Lost "+bet;history.push(crashedAt);drawHist();document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;document.getElementById('plane').style.transform="translate(0,0)";update()}
+function spinSlots(){let b=parseInt(document.getElementById('slotBet').value);if(b>bal||b<=0){alert("Not enough coins!");return}bal-=b;let s=["🍒","🍋","⭐","💎","7️⃣","🍇"];let a=s[Math.floor(Math.random()*s.length)],c=s[Math.floor(Math.random()*s.length)],d=s[Math.floor(Math.random()*s.length)];document.getElementById('slotBox').innerText=a+" "+c+" "+d;if(a==c&&c==d){let w=b*5;bal+=w;document.getElementById('slotMsg').innerText="🎉 JACKPOT! Won "+w} else if(a==c||c==d||a==d){let w=b*2;bal+=w;document.getElementById('slotMsg').innerText="Nice! Won "+w} else{document.getElementById('slotMsg').innerText="No win, try again!"}update()}
+function playRoul(pick){let b=100;if(b>bal){alert("Not enough coins!");return}bal-=b;let win=Math.random()<0.5;let col=win?pick:(pick=='red'?'black':'red');document.getElementById('roulBox').innerText=col=='red'?"🔴 RED":"⚫ BLACK";if(win){bal+=b*2;document.getElementById('roulMsg').innerText="🎉 Won 200!"}else{document.getElementById('roulMsg').innerText="Lost 100. Try again!"}update()}
+</script>
+</body>
+</html>
