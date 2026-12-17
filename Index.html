@@ -98,10 +98,11 @@ function setBet(v){document.getElementById('bet').value=v}
 function update(){document.getElementById('bal').innerText=bal;document.getElementById('myScore').innerText=bal.toLocaleString();save()}
 function deposit(){
 let a=prompt('Enter amount to deposit (KES)');
-let code=prompt('Enter M-Pesa CODE from Till 3647099');
-if(!a||!code) return alert('Enter amount and code');
-alert('Request received: KES '+a+' Code '+code+'. Wait for confirmation after we check M-Pesa.');
-  }
+let amt=parseInt(a)||0;
+if(!amt) return alert('Enter amount');
+bal+=amt;save();update();
+alert('Deposited KES '+amt+' - New balance: '+bal);
+}
 function startGame(){if(playing)return;bet=parseInt(document.getElementById('bet').value);if(bet>bal||bet<=0){alert("Not enough coins! Deposit fake coins!");return}bal-=bet;update();mult=1;playing=true;crashedAt=1+Math.random()*15;document.getElementById('betBtn').disabled=true;document.getElementById('cash').disabled=false;document.getElementById('status').innerText="Flying... Cash out!";let pl=document.getElementById('plane');timer=setInterval(()=>{mult+=0.08;document.getElementById('mult').innerText=mult.toFixed(2)+"x";pl.style.transform=`translate(${mult*3}px, -${mult*1.5}px)`;if(mult>=crashedAt)crash()},100)}
 function cashOut(){if(!playing)return;clearInterval(timer);let win=Math.floor(bet*mult);bal+=win;playing=false;document.getElementById('status').innerText="Cashed out at "+mult.toFixed(2)+"x! Won "+win;document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;update()}
 function crash(){clearInterval(timer);playing=false;document.getElementById('mult').innerText="CRASHED at "+crashedAt.toFixed(2)+"x 💥";document.getElementById('status').innerText="Crashed! Lost "+bet;history.push(crashedAt);drawHist();document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;document.getElementById('plane').style.transform="translate(0,0)";update()}
