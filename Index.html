@@ -102,6 +102,7 @@ let amt=parseInt(a)||0;
 if(!amt) return alert('Enter amount');
 bal+=amt;save();update();
 alert('Deposited KES '+amt+' - New balance: '+bal);
+}
   async function mpesaDeposit(){
   var amt = parseInt(prompt('Enter amount to deposit (KES)') || '0');
   if(!amt || amt < 10){ alert('Enter KES 10 or more'); return; }
@@ -114,6 +115,7 @@ alert('Deposited KES '+amt+' - New balance: '+bal);
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({phone: phone, amount: amt})
     });
+    
     var data = await res.json();
     if(data.ResponseCode==0 || data.ResponseCode=="0"){
       alert('Check your phone, enter M-Pesa PIN');
