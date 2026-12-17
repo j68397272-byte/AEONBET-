@@ -117,6 +117,10 @@ function cashOut(){if(!playing)return;clearInterval(timer);let win=Math.floor(be
 function crash(){clearInterval(timer);playing=false;document.getElementById('mult').innerText="CRASHED at "+crashedAt.toFixed(2)+"x 💥";document.getElementById('status').innerText="Crashed! Lost "+bet;history.push(crashedAt);drawHist();document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;document.getElementById('plane').style.transform="translate(0,0)";update()}
 function spinSlots(){let b=parseInt(document.getElementById('slotBet').value);if(b>bal||b<=0){alert("Not enough coins!");return}bal-=b;let s=["🍒","🍋","⭐","💎","7️⃣","🍇"];let a=s[Math.floor(Math.random()*s.length)],c=s[Math.floor(Math.random()*s.length)],d=s[Math.floor(Math.random()*s.length)];document.getElementById('slotBox').innerText=a+" "+c+" "+d;if(a==c&&c==d){let w=b*5;bal+=w;document.getElementById('slotMsg').innerText="🎉 JACKPOT! Won "+w} else if(a==c||c==d||a==d){let w=b*2;bal+=w;document.getElementById('slotMsg').innerText="Nice! Won "+w} else{document.getElementById('slotMsg').innerText="No win, try again!"}update()}
 function playRoul(pick){let b=100;if(b>bal){alert("Not enough coins!");return}bal-=b;let win=Math.random()<0.5;let col=win?pick:(pick=='red'?'black':'red');document.getElementById('roulBox').innerText=col=='red'?"🔴 RED":"⚫ BLACK";if(win){bal+=b*2;document.getElementById('roulMsg').innerText="🎉 Won 200!"}else{document.getElementById('roulMsg').innerText="Lost 100. Try again!"}update()}
-</script>
+setTimeout(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.includes('DEPOSIT Real COINS')){b.onclick=function(){return mpesaDeposit();};}
+});
+},500);</script>
 </body>
 </html>
