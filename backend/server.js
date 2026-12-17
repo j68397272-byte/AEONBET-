@@ -45,5 +45,19 @@ app.post('/api/callback', (req, res) => {
   console.log("CALLBACK:", JSON.stringify(req.body));
   res.json({ ResultCode: 0, ResultDesc: "Accepted" });
 });
+let users = {};
+app.post('/api/login', (req, res) => {
+  const { phone, password } = req.body;
+  if (!phone || !password) return res.status(400).json({ error: "Phone and password required" });
+  if (!users[phone]) { users[phone] = { password, balance: 0 }; return res.json({ message: "Account created", phone, balance: 0 }); }
+  if (users[phone].password !== password) return res.status(401).json({ error: "Wrong password" });
+  res.json({ message: "Logged in", phone, balance: users[phone].balance });
+});
+app.get('/api/balance', (req, res) => {
+  const phone = req.query.phone;
+  if (!users[phone]) return res.status(404).json({ error: "User not found" });
+  res.json({ phone, balance: users[phone].balance });
+});
+
 const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => console.log("Running on " + PORT));
