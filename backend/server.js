@@ -58,6 +58,12 @@ app.get('/api/balance', (req, res) => {
   if (!users[phone]) return res.status(404).json({ error: "User not found" });
   res.json({ phone, balance: users[phone].balance });
 });
-
+app.post('/api/deposit', (req, res) => {
+  const { phone, amount } = req.body;
+  if (!users[phone]) return res.status(404).json({ error: "User not found - login first" });
+  const amt = Number(amount) || 0;
+  users[phone].balance += amt;
+  res.json({ message: "Deposit successful", phone, balance: users[phone].balance });
+});
 const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => console.log("Running on " + PORT));
