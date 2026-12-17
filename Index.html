@@ -102,13 +102,27 @@ let amt=parseInt(a)||0;
 if(!amt) return alert('Enter amount');
 bal+=amt;save();update();
 alert('Deposited KES '+amt+' - New balance: '+bal);
-}function mpesaDeposit(){
-let el=document.getElementById('mpesaAmt');
-let amt=el?parseInt(el.value)||0:0;
-if(!amt){let a=prompt('Enter amount to deposit (KES)');amt=parseInt(a)||0;}
-if(!amt) return alert('Enter amount');
-bal+=amt;save();update();
-alert('Deposited KES '+amt+' - New balance: '+bal);
+  async function mpesaDeposit(){
+  var amt = parseInt(prompt('Enter amount to deposit (KES)') || '0');
+  if(!amt || amt < 10){ alert('Enter KES 10 or more'); return; }
+  var phone = prompt('Enter M-Pesa phone (2547...)');
+  if(!phone){ alert('Phone needed'); return; }
+  alert('Sending M-Pesa prompt to ' + phone + '...');
+  try{
+    var res = await fetch('https://aeon-backend.onrender.com/api/mpesa/stkpush', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({phone: phone, amount: amt})
+    });
+    var data = await res.json();
+    if(data.success){
+      alert('Check your phone, enter M-Pesa PIN');
+    } else {
+      alert('STK failed: ' + (data.message || 'Backend error'));
+    }
+  }catch(e){
+    alert('Cannot reach backend. Is aeon-backend Live on Render?');
+  }
 }
 function doMpesa(){return mpesaDeposit();}
 function depositMpesa(){return mpesaDeposit();}
