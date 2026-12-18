@@ -110,7 +110,7 @@ alert('Deposited KES '+amt+' - New balance: '+bal);
   if(!phone){ alert('Phone needed'); return; }
   alert('Sending M-Pesa prompt to ' + phone + '...');
   try{
-    var res = await fetch('https://aeon-backend.onrender.com/api/stkpush', {
+    var res = await fetch('https://aeon-backend-crai.onrender.com/api/stkpush', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({phone: phone, amount: amt})
