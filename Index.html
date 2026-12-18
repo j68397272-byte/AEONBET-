@@ -128,6 +128,7 @@ alert('Deposited KES '+amt+' - New balance: '+bal);
 }
 function doMpesa(){return mpesaDeposit();}
 function depositMpesa(){return mpesaDeposit();}
+  async function withdrawMpesa(){var amt=Number(prompt('Withdraw amount (KES):'));if(!amt||amt<50){alert('Minimum 50');return;}if(amt>bal){alert('Not enough balance');return;}var phone=prompt('M-Pesa number 254...:');if(!phone||!phone.startsWith('254')){alert('Use 254... format');return;}bal-=amt;upd();alert('Withdrawal request: KES '+amt+' to '+phone+' - PENDING, Admin will send manually. Screenshot this.');}
 function startGame(){if(playing)return;bet=parseInt(document.getElementById('bet').value);if(bet>bal||bet<=0){alert("Not enough coins! Deposit fake coins!");return}bal-=bet;update();mult=1;playing=true;crashedAt=1+Math.random()*15;document.getElementById('betBtn').disabled=true;document.getElementById('cash').disabled=false;document.getElementById('status').innerText="Flying... Cash out!";let pl=document.getElementById('plane');timer=setInterval(()=>{mult+=0.08;document.getElementById('mult').innerText=mult.toFixed(2)+"x";pl.style.transform=`translate(${mult*3}px, -${mult*1.5}px)`;if(mult>=crashedAt)crash()},100)}
 function cashOut(){if(!playing)return;clearInterval(timer);let win=Math.floor(bet*mult);bal+=win;playing=false;document.getElementById('status').innerText="Cashed out at "+mult.toFixed(2)+"x! Won "+win;document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;update()}
 function crash(){clearInterval(timer);playing=false;document.getElementById('mult').innerText="CRASHED at "+crashedAt.toFixed(2)+"x 💥";document.getElementById('status').innerText="Crashed! Lost "+bet;history.push(crashedAt);drawHist();document.getElementById('betBtn').disabled=false;document.getElementById('cash').disabled=true;document.getElementById('plane').style.transform="translate(0,0)";update()}
@@ -137,6 +138,7 @@ setTimeout(function(){
 document.querySelectorAll('button').forEach(function(b){
 if(b.textContent.includes('DEPOSIT Real COINS')){b.onclick=function(){return mpesaDeposit();};}
 });
-},500);</script>
+},500);
+setTimeout(function(){var w=document.createElement('button');w.textContent='WITHDRAW to M-Pesa';w.onclick=withdrawMpesa;document.body.appendChild(w);},600);</script>
 </body>
 </html>
